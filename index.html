@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Polygonal Tiling Builder</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="page">
+    <h1>Polygonal Tiling Builder</h1>
+    <p class="subhead">
+      Turn any image into a geometric tiling with straight-edged, flat-colour polygons. Control side count,
+      density, and randomness, then export to SVG or PNG.
+    </p>
+
+    <div class="grid">
+      <section class="panel">
+        <div class="pill">Inputs</div>
+        <div class="dropzone" id="dropzone">
+          <div><strong>Drop an image</strong> or click to browse</div>
+          <small>PNG / JPG — we sample colours directly from the pixels.</small>
+          <input type="file" id="fileInput" accept="image/*" style="display:none" />
+        </div>
+        <div class="button-row">
+          <button id="generateBtn" disabled>Generate tiling</button>
+        </div>
+
+        <hr style="border:1px solid var(--stroke); margin:18px 0;" />
+
+        <div class="pill">Tiling controls</div>
+        <div class="control">
+          <label for="countRange"><span>Number of polygons</span><span id="countLabel">400</span></label>
+          <input type="range" id="countRange" min="50" max="1200" step="10" value="400" />
+        </div>
+        <div class="control">
+          <label for="maxSidesRange"><span>Max sides per polygon</span><span id="maxSidesLabel">6</span></label>
+          <div class="slider-row">
+            <input type="range" id="maxSidesRange" min="3" max="8" step="1" value="6" />
+          </div>
+          <small>Cells with more sides are split into smaller wedges that respect this limit.</small>
+        </div>
+        <div class="control">
+          <label for="jitterRange"><span>Point jitter</span><span id="jitterLabel">0.35</span></label>
+          <input type="range" id="jitterRange" min="0" max="1" step="0.02" value="0.35" />
+          <small>0 = uniform grid, 1 = fully random distribution.</small>
+        </div>
+
+        <div class="button-row" style="margin-top: 16px;">
+          <button class="secondary" id="exportSvgBtn" disabled>Export SVG</button>
+          <button class="secondary" id="exportPngBtn" disabled>Export PNG</button>
+        </div>
+        <div class="status" id="status">Load an image to start.</div>
+      </section>
+
+      <section class="panel preview" id="preview">
+        <img id="sourcePreviewImg" class="source-preview" style="display:none;" alt="Source preview" />
+        <div class="placeholder" id="placeholder">
+          <strong>No tiling yet.</strong><br />
+          Load an image, adjust controls, then hit Generate.
+        </div>
+        <canvas id="renderCanvas" style="display:none;"></canvas>
+      </section>
+    </div>
+  </main>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
